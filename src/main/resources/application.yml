@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+          - id: user
+            uri: http://localhost:8081
+            predicates:
+              - Path=/users/**
+          - id: order
+            uri: http://localhost:8082
+            predicates:
+              - Path=/orders/**
+jwt:
+  secret: cloudsecretkey1234567890
